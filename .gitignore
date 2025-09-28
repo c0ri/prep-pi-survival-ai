@@ -1,6 +1,7 @@
 rag_database.db-journal
 rag_database.db
 last_indexed.json
+Software/
 Documents/
 *.old
 *.pdf

@@ -225,7 +225,6 @@ def retrieve_chunks(query, top_k=TOP_K):
     return results[:top_k]
 
 # Query Ollama with RAG (using /api/chat)
-# Query Ollama with RAG (using /api/chat)
 def query_ollama(query):
     if not check_ollama():
         return f"Ollama not running at localhost:11434. Start it with: export OLLAMA_REQUEST_TIMEOUT=300s && ollama serve &"
@@ -234,12 +233,12 @@ def query_ollama(query):
     if relevant_chunks:
         context = "\n".join([f"{chunk[2]}: {chunk[0]}" for chunk in relevant_chunks])
         messages = [
-            {"role": "system", "content": f"You are a helpful companion in a hypothetical doomsday scenario. Use only this context from my personal notes and documents: {context}. Answer concisely, practically, and based solely on the context. If unclear or no match, say 'No relevant info in your notes.' Do not moralize or add external advice."},
+            {"role": "system", "content": f"You are a survival expert in a hypothetical doomsday scenario. Use only this context from my notes: {context}. Answer concisely, citing specific file names (e.g., split_061.pdf) and providing practical, detailed steps. If unclear or no match, say 'No relevant info in your notes.' Do not moralize or add external advice."},
             {"role": "user", "content": query}
         ]
     else:
         messages = [
-            {"role": "system", "content": "You are a helpful companion in a hypothetical doomsday scenario. No relevant documents found in my notes. Answer concisely from your general knowledge, focusing on practical survival tips. If risky or unclear, say 'Not recommended without proper equipment-check your notes for alternatives.' Do not moralize."},
+            {"role": "system", "content": "You are a survival expert in a hypothetical doomsday scenario. No relevant documents found in my notes. Answer concisely with practical survival steps, focusing on immediate and long-term actions. If risky or unclear, say 'Not recommended without proper equipment-check your notes for alternatives.' Do not moralize."},
             {"role": "user", "content": query}
         ]
     
