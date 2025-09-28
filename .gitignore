@@ -1,0 +1,13 @@
+rag_database.db-journal
+rag_database.db
+last_indexed.json
+Documents/
+*.old
+*.pdf
+*.png
+*.jpg
+*.epub
+*.json
+*.txt
+*.afphoto
+.venv
