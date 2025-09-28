@@ -5,7 +5,7 @@ A Raspberry Pi-based offline Retrieval-Augmented Generation (RAG) system for sur
 ## Self Search
 Curate your own document collection from public domain sources like [archive.org](https://archive.org), [who.int](https://who.int), [redcross.org](https://redcross.org), [ifixit.com](https://ifixit.com), or [arrl.org](https://arrl.org). Be cautious: avoid non-public, copyrighted, or sensitive military documents. Use at your own risk.
 
-### fetch_docs.py (Optional)
+### mediagrab.py (Optional)
 Searches for and downloads free, open-source survival documents.
 
 1. Install dependencies:
@@ -21,7 +21,7 @@ Searches for and downloads free, open-source survival documents.
      ```
 3. Run:
    ```bash
-   python fetch_docs.py \
+   python mediagrab.py \
      --queries "first aid manual" "ham radio shortwave guide" "electronics repair manual" \
      --domains "archive.org,who.int,redcross.org,ifixit.com,arrl.org" \
      --max-results 100 --depth 1
