@@ -81,27 +81,10 @@ Offline RAG system using `llama3.2:1b` and documents in `~/code/prep-pi/Document
 - **OCR**: Tesseract extracts text from .png/.jpg (e.g., maps). Ensure `tesseract` is in PATH (`which tesseract`).
 - **Database**: Stores embeddings in `rag_database.db`. Check size: `sqlite3 rag_database.db "SELECT COUNT(*) FROM embeddings"`.
 
-### GitHub Setup
-1. Create a **private** repository on GitHub to keep your survival prep secure.
-2. Initialize local repo:
-   ```bash
-   cd ~/code/prep-pi
-   git init
-   echo -e "rag_database.db\nlast_indexed.json\nDocuments/\ndownloads/\n*.pdf\n*.png\n*.jpg\n*.epub\n*.json\n*.txt\n*.md\n*.afphoto\n.venv/" > .gitignore
-   git add local_rag.py mediagrab.py README.md .gitignore
-   git commit -m "Initial commit: Offline RAG survival AI with mediagrab"
-   ```
-3. Push to GitHub:
-   ```bash
-   git remote add origin git@github.com:c0ri/prep-pi-survival-ai.git
-   git branch -m main
-   git push -u origin main
-   ```
-
 ## Troubleshooting
 - **Indexing Slow**: Check memory (`free -m`). If low (<1 GiB free), split large PDFs or reduce `CHUNK_SIZE` in `local_rag.py`.
 - **Ollama Errors**: Ensure `ollama serve` is running (`curl http://localhost:11434`). Restart with `OLLAMA_REQUEST_TIMEOUT=300s`.
 - **OCR Issues**: Verify Tesseract (`tesseract --version`). Test: `python -c "from PIL import Image; import pytesseract; print(pytesseract.image_to_string(Image.open('test.png')))"`.
 
 ## Disclaimer
-This is a personal project for hypothetical scenarios. Use responsibly and ensure all documents are legally obtained.
+This is a personal project for hypothetical scenarios. Use responsibly and ensure all documents are legally obtained. This is not medical or safety advice, must not replace professional care, and has no warranty. You are soley responsible for adding your own media sources such as field, medical, farming, documents or manuals. If the model cannot find the information you are asking for it will use it's own knowledge base to answer the best way it can, but small models like this can make things up so use your judgement. This tool uses will fall back to the googlesearch-python if you do not use a SerpAPI key for searching for media with mediagrab.py. It is against Google's Terms of service to use python to search without a valid Google API key, so please ensure you are doing downloads which are legal and within the Terms of Service of your preference.
