@@ -43,7 +43,7 @@ except ImportError:
 
 DOWNLOAD_EXT = {'.pdf', '.epub', '.txt', '.jpg', '.jpeg', '.png'}  # Aligned with local_rag.py
 UNSUPPORTED_EXT = {'.zip', '.mp3', '.ogg'}  # Warn if downloaded
-USER_AGENT = "Pi-RAG-Vault/1.0 (+https://example.local)"
+USER_AGENT = "Pi-RAG-Vault/1.0 (+https://github.com/c0ri/prep-pi-survival-ai.git)"
 
 session = requests.Session()
 session.headers.update({"User-Agent": USER_AGENT})
